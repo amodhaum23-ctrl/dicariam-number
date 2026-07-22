@@ -1,0 +1,33 @@
+# Function to check if a number is a Disarium number
+def is_disarium(number):
+
+    # Convert the number to a string
+    digits = str(number)
+
+    # Store the total
+    total = 0
+
+    # Go through each digit
+    for i in range(len(digits)):
+
+        # Convert the digit back to a number
+        digit = int(digits[i])
+
+        # Add digit raised to its position
+        total = total + digit ** (i + 1)
+
+    # Check if the total equals the original number
+    if total == number:
+        return True
+    else:
+        return False
+
+
+# Ask the user for a number
+num = int(input("Enter a number: "))
+
+# Call the function
+if is_disarium(num):
+    print("Disarium Number")
+else:
+    print("Not a Disarium Number")
